@@ -1,0 +1,31 @@
+{
+  "name": "iv-monitor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:backend": "cd backend && .venv/bin/python -m pytest -q",
+    "backend": "cd backend && .venv/bin/python -m ivmon",
+    "backend:sim": "cd backend && .venv/bin/python -m ivmon --mode simulation"
+  },
+  "dependencies": {
+    "lenis": "^1.1.18",
+    "lucide-react": "^0.460.0",
+    "motion": "^11.18.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.1.0",
+    "tailwindcss": "^4.1.11",
+    "vite": "^6.0.7",
+    "vitest": "^4.1.12"
+  }
+}

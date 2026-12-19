@@ -1,0 +1,233 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+  Design tokens — one semantic set, two hand-tuned themes.
+  Palette: deep navy · rich blue · muted medium blue · soft sky blue · pale icy blue.
+*/
+:root {
+  color-scheme: light;
+  --canvas: #f2f5f9;
+  --surface: #ffffff;
+  --sunken: #f5f8fb;
+  --line: #e1e7ef;
+  --line-soft: #ecf1f6;
+
+  --ink: #13233c;
+  --ink-2: #435570;
+  --ink-3: #5f6f87;
+
+  --brand: #2a5ba8;
+  --brand-strong: #1d4384;
+  --brand-soft: #e8f0fa;
+  --steel: #5b7db1;
+  --sky: #9cc3e6;
+
+  --ok: #2c7a5a;
+  --ok-soft: #e7f3ed;
+  --warn: #925509;
+  --warn-soft: #fbf1e1;
+  --crit: #b2423a;
+  --crit-soft: #fbeceb;
+  --demo: #4d6483;
+  --demo-soft: #eaf0f7;
+
+  --shadow-card: 0 1px 2px rgb(19 35 60 / 0.04), 0 4px 16px -8px rgb(19 35 60 / 0.06);
+  --shadow-lift: 0 16px 40px -16px rgb(19 35 60 / 0.18), 0 2px 6px -2px rgb(19 35 60 / 0.06);
+
+  /* IV bag */
+  --bag-plastic-1: #f4f7fb;
+  --bag-plastic-2: #ffffff;
+  --bag-stroke: #b9c7d8;
+  --bag-hook: #93a4ba;
+  --bag-tick: #6a7d96;
+  --bag-glow: #e3edf8;
+  --bag-sheen: 0.45;
+  --fluid-normal-1: #d3e6f7;
+  --fluid-normal-2: #8db6e2;
+  --fluid-normal-3: #5486c6;
+  --fluid-low-1: #f7e3c2;
+  --fluid-low-2: #e7b673;
+  --fluid-low-3: #cf9244;
+  --fluid-fault-1: #e5eaf0;
+  --fluid-fault-2: #bfc9d5;
+  --fluid-fault-3: #a7b3c2;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0a1322;
+  --surface: #101c30;
+  --sunken: #0d1729;
+  --line: #1e2c44;
+  --line-soft: #172438;
+
+  --ink: #e3e9f2;
+  --ink-2: #aab7ca;
+  --ink-3: #8595ac;
+
+  --brand: #82a9e2;
+  --brand-strong: #aac6ef;
+  --brand-soft: #16284a;
+  --steel: #9cbbe0;
+  --sky: #9cc3e6;
+
+  --ok: #74c39d;
+  --ok-soft: #10302a;
+  --warn: #e3b263;
+  --warn-soft: #33270f;
+  --crit: #ef8c82;
+  --crit-soft: #3a1c20;
+  --demo: #a3b5ce;
+  --demo-soft: #182740;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.25);
+  --shadow-lift: 0 18px 40px -16px rgb(0 0 0 / 0.6);
+
+  --bag-plastic-1: #15233a;
+  --bag-plastic-2: #1b2b45;
+  --bag-stroke: #3a4f70;
+  --bag-hook: #50678a;
+  --bag-tick: #8ea3c0;
+  --bag-glow: #14274a;
+  --bag-sheen: 0.1;
+  --fluid-normal-1: #7ea6dc;
+  --fluid-normal-2: #4f7fc0;
+  --fluid-normal-3: #335f9e;
+  --fluid-low-1: #e8c27e;
+  --fluid-low-2: #c99347;
+  --fluid-low-3: #a87530;
+  --fluid-fault-1: #4a5970;
+  --fluid-fault-2: #3a475b;
+  --fluid-fault-3: #313c4e;
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-steel: var(--steel);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-crit: var(--crit);
+  --color-crit-soft: var(--crit-soft);
+  --color-demo: var(--demo);
+  --color-demo-soft: var(--demo-soft);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-feature-settings: "cv11", "ss01";
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Smooth theme switch — only applied for the moment the theme changes */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease, fill 350ms ease, stop-color 350ms ease !important;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.view-enter { animation: view-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.card-hover { transition: box-shadow 220ms ease, border-color 220ms ease; }
+.card-hover:hover { box-shadow: var(--shadow-lift); }
+
+@keyframes shimmer {
+  from { background-position: -320px 0; }
+  to { background-position: 320px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--line-soft) 0px, var(--sunken) 120px, var(--line-soft) 240px);
+  background-size: 640px 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Disclosure chevron */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] > summary .chevron { transform: rotate(180deg); }
+.chevron { transition: transform 220ms ease; }
+
+/* IV bag */
+@keyframes wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(-80px); }
+}
+.iv-wave { animation: wave 6s linear infinite; }
+
+@keyframes drip-fall {
+  0% { transform: translateY(0) scale(0.4); opacity: 0; }
+  18% { transform: translateY(0) scale(1); opacity: 1; }
+  72% { transform: translateY(23px) scale(1); opacity: 1; }
+  82%, 100% { transform: translateY(25px) scale(0.9, 0.6); opacity: 0; }
+}
+.iv-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: drip-fall 1.5s cubic-bezier(0.55, 0, 0.75, 0.4) infinite;
+}
+
+@keyframes soft-ping {
+  0% { transform: scale(1); opacity: 0.5; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.soft-ping { animation: soft-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+/* Needs-attention ring: box-shadow, so it never affects layout or overflow */
+@keyframes attention {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--crit) 45%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--crit) 0%, transparent); }
+}
+.attention-pulse { animation: attention 2.4s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .iv-drop { opacity: 0 !important; }
+}

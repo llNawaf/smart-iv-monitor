@@ -1,0 +1,18 @@
+{
+  "mode": "live",
+  "esp32":   { "port": "auto", "baudrate": 115200 },
+  "arduino": { "port": "auto", "baudrate": 115200 },
+  "weight":  { "calibrationVerifiedAtStartup": false },
+  "bed1": {
+    "emptyBagWeightG": null,
+    "initialVolumeMl": null,
+    "fluidDensityGPerMl": 1.0,
+    "lowFluidThresholdPercent": 20,
+    "fluidName": "Water (demo)"
+  },
+  "demoBeds": {
+    "2": { "scenario": "flow_stopped" },
+    "3": { "scenario": "low_fluid" },
+    "4": { "scenario": "normal" }
+  }
+}
