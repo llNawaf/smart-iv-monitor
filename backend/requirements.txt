@@ -1,6 +1,10 @@
 # Runtime
 pyserial==3.5
-fastapi==0.115.6
+# Python 3.10+ gets the patched web stack. Python 3.9 (macOS system Python) cannot
+# install it and stays on the last release this project used there.
+fastapi==0.168.3; python_version >= "3.10"
+starlette==1.11.1; python_version >= "3.10"
+fastapi==0.115.6; python_version < "3.10"
 uvicorn==0.34.0
 
 # Tests

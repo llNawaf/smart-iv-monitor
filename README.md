@@ -73,7 +73,7 @@ cd smart-iv-monitor
 Open **http://127.0.0.1:5173**. Press **Ctrl+C** in the same terminal to stop both servers. The serial ports are closed cleanly.
 
 On the first run, `start.sh` creates `backend/.venv` and installs `backend/requirements.txt`. It also runs `npm install` if needed.
-It needs Python 3.9+ and Node.js 18+.
+It needs Python 3.9+ and Node.js 18+. Use Python 3.10 or later: the Starlette release available to 3.9 has published advisories. The server listens on `127.0.0.1` only.
 
 Before starting in live mode, **close the Arduino IDE Serial Monitor**. If you don't, the ports are busy (`Resource busy`).
 You don't have to restart the backend if you forget: it reports the busy port, and the process holding it, on the Device Status page, then retries every few seconds.
