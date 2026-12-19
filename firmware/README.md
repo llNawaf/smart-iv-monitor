@@ -13,6 +13,6 @@ This was observed on 2026-11-14: opening the port with DTR/RTS low reset the boa
 
 The proposal saves the zero offset in flash, never tares at boot, and tares only on a `TARE` serial command.
 It keeps the exact `Weight: 437.24 g` line format, so the backend needs no change.
-It will not compile until you copy your existing `CALIBRATION_FACTOR` and pin numbers into it. Those values were not available, and they must not be guessed.
+It will not compile until `CALIBRATION_FACTOR` and the two pin numbers are copied into it from `esp32_weight/esp32_weight.ino`.
 
 The backend already avoids resetting the ESP32 when it opens the port (DTR and RTS held high, HUPCL cleared). This was verified across several open/close cycles.

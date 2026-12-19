@@ -1,4 +1,4 @@
-# Smart IV Bag Monitoring & Emergency Code Display
+# Smart IV Bag Monitoring
 
 ![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
@@ -9,7 +9,17 @@ University IoT prototype. Monitors an IV fluid bag and shows its state on a four
 
 > **Educational prototype. Not a certified medical device.** Thresholds, measurements and alerts are not clinically validated.
 
-> **Status: incomplete write-up.** Photos of the hardware and a water drip test have not been added yet. The screenshots below are from simulation mode, so no real IV bag is being measured in them.
+The screenshots below are from simulation mode, so no real IV bag is being measured in them. What has and has not been tried on the real boards:
+
+| Area | Checked on hardware | Checked in software only |
+| --- | --- | --- |
+| Reading the ESP32 and Arduino UNO together over USB | Yes | |
+| Opening the ESP32 port without resetting it | Yes | |
+| Drop counting, flow stopped and resume with water | Not yet | Simulator and automated tests |
+| Weight accuracy against a known mass | Not yet | |
+| Alert priority, timers, stale and invalid data | | Simulator and automated tests |
+
+Details are in [docs/verification-notes.md](docs/verification-notes.md).
 
 ![Ward view in simulation mode](docs/images/ward.png)
 
@@ -30,12 +40,32 @@ flowchart LR
 The two microcontrollers stay separate. The backend reads both ports independently, one thread per device, and combines the readings in software.
 **Bed 01** shows the real hardware. **Beds 02–04** are always simulated, and each is labelled **SIMULATED**.
 
+## Hardware
+
+| Board | Sensor | Wiring (from the sketch) | What it sends |
+| --- | --- | --- | --- |
+| ESP32 | Load cell with HX711 amplifier | DOUT → GPIO 4, SCK → GPIO 5 | `Weight: 437.24 g` |
+| Arduino UNO R3 | Laser and LDR across the drip chamber | LDR → D7 | Drop count, drops/min and `WAITING` / `FLOWING` / `FLOW STOPPED` |
+
+The UNO ignores pulses closer than 100 ms and reports a stop after 10 s without a drop.
+
+## Physical prototype
+
+Photos will be added here.
+
+| View | Photo |
+| --- | --- |
+| Complete setup with the bag hanging | _to be added_ |
+| ESP32, HX711 and load cell | _to be added_ |
+| Arduino UNO with the laser and LDR drip sensor | _to be added_ |
+| Dashboard reading the running hardware | _to be added_ |
+
 ---
 
 ## Quick start (macOS)
 
 ```bash
-cd "path/to/iv-monitor"
+cd smart-iv-monitor
 ./start.sh          # live mode: reads the ESP32 and the Arduino UNO
 ./start.sh sim      # simulation mode: no hardware needed, all beds simulated
 ```
