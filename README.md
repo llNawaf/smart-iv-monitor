@@ -55,7 +55,7 @@ The UNO ignores pulses closer than 100 ms and reports a stop after 10 s without 
 
 ## Physical prototype
 
-The photos show the real setup. No patient is involved. The dashboard on the laptop is running in simulation mode, which its header also says (`0 live · 4 simulated`). The [video](docs/videos/hardware-demo.mp4) is cut from original footage, slowed down, and from these photos. Light and colour were corrected, and a bracket and a socket on the wall behind the frame were retouched out of two photos. The prototype itself was not altered.
+The photos show the real setup. No patient is involved. The dashboard on the laptop is running in simulation mode, which its header also says (`0 live · 4 simulated`). The [video](docs/videos/hardware-demo.mp4) is cut from original footage, slowed down, and from these photos. Light and colour were corrected, and the room behind the prototype (chairs, a curtain, wall panels, sockets and a bracket) was evened out to a plain wall so the hardware is easier to see. The prototype, its wiring, the laptop and the camera movement are as recorded, and nothing was added.
 
 | Laser and LDR at the drip chamber | ESP32, Arduino UNO and wiring | Dashboard beside the frame |
 | --- | --- | --- |
