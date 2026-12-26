@@ -5,9 +5,11 @@
 ![ESP32](https://img.shields.io/badge/ESP32-HX711-E7352C?logo=espressif&logoColor=white)
 ![Arduino](https://img.shields.io/badge/Arduino-UNO-00979D?logo=arduino&logoColor=white)
 
-University IoT prototype. Monitors an IV fluid bag and shows its state on a four-bed hospital dashboard.
+Academic IoT prototype built at university. It weighs an IV fluid bag, watches the drip chamber, and shows the state on a four-bed ward dashboard.
 
-> **Educational prototype. Not a certified medical device.** Thresholds, measurements and alerts are not clinically validated.
+> **This is an academic IoT prototype, not a clinically validated medical device.** It is not certified, its thresholds, measurements and alerts have not been clinically validated, and it must not be used for patient care.
+
+<img src="docs/images/photo-prototype.jpg" alt="The prototype: an IV bag hanging from the load cell on a pipe frame, the laser and LDR on either side of the drip chamber, the wired boards, and the dashboard on a laptop" width="420">
 
 The screenshots below are from simulation mode, so no real IV bag is being measured in them. What has and has not been tried on the real boards:
 
@@ -51,14 +53,11 @@ The UNO ignores pulses closer than 100 ms and reports a stop after 10 s without 
 
 ## Physical prototype
 
-Photos will be added here.
+The photos show the real setup. No patient is involved. The dashboard on the laptop is running in simulation mode, which its header also says (`0 live · 4 simulated`).
 
-| View | Photo |
-| --- | --- |
-| Complete setup with the bag hanging | _to be added_ |
-| ESP32, HX711 and load cell | _to be added_ |
-| Arduino UNO with the laser and LDR drip sensor | _to be added_ |
-| Dashboard reading the running hardware | _to be added_ |
+| Laser and LDR at the drip chamber | ESP32, Arduino UNO and wiring | Dashboard beside the frame |
+| --- | --- | --- |
+| ![The drip chamber between the laser and the LDR](docs/images/photo-drip-sensor.jpg) | ![The boards on the table, wired to the sensors on the frame](docs/images/photo-boards.jpg) | ![The dashboard on a laptop beside the hanging bag](docs/images/photo-dashboard.jpg) |
 
 ---
 
