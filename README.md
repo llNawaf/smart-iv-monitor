@@ -11,7 +11,7 @@ Academic IoT prototype built at university. It weighs an IV fluid bag, watches t
 
 <img src="docs/images/photo-prototype.jpg" alt="The prototype: an IV bag hanging from the load cell on a pipe frame, the laser and LDR on either side of the drip chamber, the wired boards, and the dashboard on a laptop" width="420">
 
-**[Watch the hardware demonstration](docs/videos/hardware-demo.mp4)** (12 seconds, no sound): the frame, the hanging bag, the drip sensor, the boards and the dashboard.
+**[Watch the hardware demonstration](https://nawafalmatrafi.vercel.app/previews/iv-hardware.mp4)** (12 seconds, no sound; also in [docs/videos](docs/videos/hardware-demo.mp4)): the frame, the hanging bag, the drip sensor, the boards and the dashboard.
 
 The screenshots below are from simulation mode, so no real IV bag is being measured in them. What has and has not been tried on the real boards:
 
