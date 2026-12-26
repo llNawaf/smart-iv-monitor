@@ -11,6 +11,8 @@ Academic IoT prototype built at university. It weighs an IV fluid bag, watches t
 
 <img src="docs/images/photo-prototype.jpg" alt="The prototype: an IV bag hanging from the load cell on a pipe frame, the laser and LDR on either side of the drip chamber, the wired boards, and the dashboard on a laptop" width="420">
 
+**[Watch the hardware demonstration](docs/videos/hardware-demo.mp4)** (12 seconds, no sound): the frame, the hanging bag, the drip sensor, the boards and the dashboard.
+
 The screenshots below are from simulation mode, so no real IV bag is being measured in them. What has and has not been tried on the real boards:
 
 | Area | Checked on hardware | Checked in software only |
@@ -53,7 +55,7 @@ The UNO ignores pulses closer than 100 ms and reports a stop after 10 s without 
 
 ## Physical prototype
 
-The photos show the real setup. No patient is involved. The dashboard on the laptop is running in simulation mode, which its header also says (`0 live · 4 simulated`).
+The photos show the real setup. No patient is involved. The dashboard on the laptop is running in simulation mode, which its header also says (`0 live · 4 simulated`). The [video](docs/videos/hardware-demo.mp4) is cut from original footage, slowed down, and from these photos. Light and colour were corrected, and a bracket and a socket on the wall behind the frame were retouched out of two photos. The prototype itself was not altered.
 
 | Laser and LDR at the drip chamber | ESP32, Arduino UNO and wiring | Dashboard beside the frame |
 | --- | --- | --- |
