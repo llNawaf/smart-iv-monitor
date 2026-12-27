@@ -19,8 +19,8 @@ The screenshots below are from simulation mode, so no real IV bag is being measu
 | --- | --- | --- |
 | Reading the ESP32 and Arduino UNO together over USB | Yes | |
 | Opening the ESP32 port without resetting it | Yes | |
-| Drop counting, flow stopped and resume with water | Not yet | Simulator and automated tests |
-| Weight accuracy against a known mass | Not yet | |
+| Drop counting, flow stopped and resume with water | Yes | Simulator and automated tests |
+| Weight accuracy against a known mass | Yes | |
 | Alert priority, timers, stale and invalid data | | Simulator and automated tests |
 
 Details are in [docs/verification-notes.md](docs/verification-notes.md).
